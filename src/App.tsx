@@ -217,33 +217,42 @@ export default function App() {
                                 {result.factBomb}
                             </p>
                         </div>
-                        <div className="flex justify-center gap-3 mb-8">
-                            {/* 카카오톡 공유 버튼 */}
-                            <button
-                                onClick={shareToKakao}
-                                className="flex items-center gap-2 px-6 h-12 bg-[#FEE500]/90 hover:bg-[#FEE500] text-black rounded-full font-bold transition-all text-sm shadow-lg shadow-yellow-500/20"
-                            >
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                    <path d="M12 3c-5.523 0-10 3.52-10 7.864 0 2.836 1.83 5.316 4.606 6.643l-1.047 3.985c-.067.25.216.443.434.283l4.636-3.14c.446.06 .906.093 1.371.093 5.523 0 10-3.52 10-7.864C22 6.52 17.523 3 12 3z"/>
-                                </svg>
-                                카카오톡으로 팩폭 날리기
-                            </button>
 
-                            {/* X (트위터) 공유 */}
-                            <button
-                                onClick={() => handleShare('twitter')}
-                                className="flex items-center justify-center w-12 h-12 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white rounded-full transition-all"
-                            >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/>
-                                </svg>
-                            </button>
+                        {/* 공유하기 섹션 */}
+                        <div className="mb-10">
+                            <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-4">
+                                친구에게 공유하기
+                            </p>
+                            <div className="flex justify-center gap-4">
+                                {/* 카카오톡 공유 버튼 (원형) */}
+                                <button
+                                    onClick={shareToKakao}
+                                    className="flex items-center justify-center w-12 h-12 bg-[#FEE500]/90 hover:bg-[#FEE500] text-black rounded-full transition-all shadow-lg shadow-yellow-500/20 hover:scale-105 active:scale-95"
+                                    aria-label="카카오톡으로 공유하기"
+                                >
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                        <path d="M12 3c-5.523 0-10 3.52-10 7.864 0 2.836 1.83 5.316 4.606 6.643l-1.047 3.985c-.067.25.216.443.434.283l4.636-3.14c.446.06 .906.093 1.371.093 5.523 0 10-3.52 10-7.864C22 6.52 17.523 3 12 3z"/>
+                                    </svg>
+                                </button>
+
+                                {/* X (트위터) 공유 (원형) */}
+                                <button
+                                    onClick={() => handleShare('twitter')}
+                                    className="flex items-center justify-center w-12 h-12 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white rounded-full transition-all hover:scale-105 active:scale-95"
+                                    aria-label="X(트위터)로 공유하기"
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
+
                         <button
                             onClick={() => setResult(null)}
                             className="text-zinc-500 hover:text-zinc-100 text-sm font-medium transition-colors underline underline-offset-4"
                         >
-                            다시 태어나기
+                            다시 물어보기
                         </button>
                     </div>
                 )}
